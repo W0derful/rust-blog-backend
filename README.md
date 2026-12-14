@@ -2,11 +2,15 @@
 
 基于 Axum + SQLite 的博客后端，同时直接托管 `frontend/dist` 下的 Vue 3 + Vite 前端构建产物。生产模式下只需访问 `http://127.0.0.1:3000`。
 
+> 新接手的 AI / 协作者：先读 [AI_HANDOFF.md](AI_HANDOFF.md)（架构、数据、已知问题、上线 TODO、踩坑记录）。
+> GitHub：<https://github.com/W0derful/rust-blog-backend>
+
 ## 目录结构
 
 - `src/`：Rust 后端源码（`src/main.rs` 负责路由与前端静态托管）
 - `frontend/`：Vue 3 + Vite 前端源码，构建产物输出到 `frontend/dist`；页面与技术说明见 [`frontend/README.md`](frontend/README.md)
 - `frontend/screenshots/`：最终验收截图（桌面 1440 + 手机 390）
+- `AI_HANDOFF.md`：面向后续 AI 的完整接手文档
 - `migrations/`：SQLite 数据库迁移
 - `blog.db`：默认运行时数据库（不提交到仓库；首次启动自动建库并灌入演示数据）
 - `.env`：仅保存 sqlx 编译期校验用的 `DATABASE_URL=sqlite:./sqlx-dev.db`，不含密钥；`sqlx-dev.db` 随仓库提交，保证 clone 后可编译
