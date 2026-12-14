@@ -1,0 +1,21 @@
+# Rust build output
+/target
+
+# Runtime SQLite databases. sqlx-dev.db stays tracked because sqlx's compile-time
+# query macros validate SQL against it (see .env).
+*.db
+*.db-shm
+*.db-wal
+!sqlx-dev.db
+
+# Logs
+*.log
+
+# Local environment overrides. The tracked .env only holds the compile-time
+# DATABASE_URL used by sqlx; it contains no secrets.
+.env.local
+.env.*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
